@@ -12,12 +12,15 @@ from PySide6.QtWidgets import (
     QSpinBox,
     QVBoxLayout,
     QWidget,
+    QMessageBox,
 )
 
 
 class MainWindow(QMainWindow):
+
     def __init__(self):
         super().__init__()
+        self.db = Database()
         self.setWindowTitle("Contacts")
 
         form = QGridLayout()
@@ -26,6 +29,7 @@ class MainWindow(QMainWindow):
         form.addWidget(self.phone_input, 0, 1)
         self.search_button = QPushButton("Search")
         form.addWidget(self.search_button, 0, 2)
+        self.search_button.clicked.connect(self.search_by_phone)
 
         form.addWidget(QLabel("First Name"), 1, 0)
         self.first_name_input = QLineEdit()
@@ -53,6 +57,18 @@ class MainWindow(QMainWindow):
         central_widget = QWidget()
         central_widget.setLayout(layout)
         self.setCentralWidget(central_widget)
+
+    def search_by_phone(self):
+        phone = self.phone_input.text()
+        results = self.db.get_contact_from_phone(phone)
+        if results:
+            result = results[0]
+            self.first_name_input.setText(result[0])
+            self.last_name_input.setText(result[1])
+            self.age_input.setValue(result[2])
+        else:
+            QMessageBox.information(self, "Note", "Phone not in database")
+
 
 
 def main():

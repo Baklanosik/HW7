@@ -48,6 +48,7 @@ class MainWindow(QMainWindow):
         buttons.addWidget(self.add_contact_button)
         self.edit_contact_button = QPushButton("edit contact")
         buttons.addWidget(self.edit_contact_button)
+        self.edit_contact_button.clicked.connect(self.edit_contact_in_db)
 
         layout = QVBoxLayout()
         layout.addLayout(form)
@@ -68,6 +69,14 @@ class MainWindow(QMainWindow):
             self.age_input.setValue(result[2])
         else:
             QMessageBox.information(self, "Note", "Phone not in database")
+
+    def edit_contact_in_db(self):
+        phone = self.phone_input.text()
+        f_name = self.first_name_input.text()
+        l_name = self.last_name_input.text()
+        age = self.age_input.value()
+        self.db.edit_contact(phone, f_name, l_name, age)
+        
 
 
 

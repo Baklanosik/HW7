@@ -16,7 +16,7 @@ class Database:
             cursor = self.connection.cursor()
             cursor.execute('INSERT INTO Contacts (first_name, last_name, age, phone) VALUES (?, ?, ?, ?)', (f_name, l_name, age, phone,))
             self.connection.commit()
-        else: return None
+        else: return True
 
     def edit_contact(self, phone, f_name, l_name, age = "NULL"):
         cursor = self.connection.cursor()

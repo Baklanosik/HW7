@@ -46,6 +46,8 @@ class MainWindow(QMainWindow):
         buttons = QHBoxLayout()
         self.add_contact_button = QPushButton("add contact")
         buttons.addWidget(self.add_contact_button)
+        self.add_contact_button.clicked.connect(self.add_contact_in_db)
+
         self.edit_contact_button = QPushButton("edit contact")
         buttons.addWidget(self.edit_contact_button)
         self.edit_contact_button.clicked.connect(self.edit_contact_in_db)
@@ -68,7 +70,15 @@ class MainWindow(QMainWindow):
             self.last_name_input.setText(result[1])
             self.age_input.setValue(result[2])
         else:
-            QMessageBox.information(self, "Note", "Phone not in database")
+            QMessageBox.information(self, "Note", "The phone is not in database")
+
+    def add_contact_in_db(self):
+        phone = self.phone_input.text()
+        f_name = self.first_name_input.text()
+        l_name = self.last_name_input.text()
+        age = self.age_input.value()
+        if self.db.add_contact(phone, f_name, l_name, age) == True:
+            QMessageBox.information(self, "Note", "The phone is already registered")
 
     def edit_contact_in_db(self):
         phone = self.phone_input.text()

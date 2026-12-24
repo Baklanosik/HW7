@@ -11,19 +11,22 @@ class Database:
         results = cursor.fetchall()
         return results
 
-    def add_contact(self, phone, f_name, l_name, age = None):
+    def add_contact(self, phone, f_name, l_name, age = "NULL"):
         if self.get_contact_from_phone(phone) == []:
             cursor = self.connection.cursor()
             cursor.execute('INSERT INTO Contacts (first_name, last_name, age, phone) VALUES (?, ?, ?, ?)', (f_name, l_name, age, phone,))
             self.connection.commit()
         else: return None
 
-
+    def edit_contact(self, phone, f_name, l_name, age = "NULL"):
+        cursor = self.connection.cursor()
+        cursor.execute('UPDATE Contacts SET (first_name, last_name, age) = (?, ?, ?) WHERE phone = ?', (f_name, l_name, age, phone,))
+        self.connection.commit()
 
 if __name__ == "__main__":
 
     data = Database()
     result = data.get_contact_from_phone("057772849")
-    data.add_contact('053000000', 'felix', 'kagan', '5')
+    data.edit_contact('053000001', 'f', 'k', 11)
     print(result)
 
